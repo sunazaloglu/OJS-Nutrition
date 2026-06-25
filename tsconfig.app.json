@@ -10,7 +10,7 @@
 
     "baseUrl": ".",
     "paths": {
-      "@assets/*": ["../.cursor/projects/Users-sunazaloglu-OJS-Nutrition/assets/*"]
+      "@assets/*": ["./src/assets/*"]
     },
 
     /* Bundler mode */

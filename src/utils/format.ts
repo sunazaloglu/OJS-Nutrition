@@ -13,13 +13,6 @@ export function formatTry(value: unknown) {
   }).format(n)
 }
 
-export function formatNumber(value: unknown, maxFractionDigits = 2) {
-  const n = toFiniteNumber(value, 0)
-  return new Intl.NumberFormat('tr-TR', {
-    maximumFractionDigits: maxFractionDigits,
-  }).format(n)
-}
-
 /** Porsiyon fiyatı (null gelirse 0.00 gösterir) */
 export function formatPerServingLine(value: unknown) {
   return `${toFiniteNumber(value, 0).toFixed(2)} / porsiyon`

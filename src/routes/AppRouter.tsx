@@ -5,6 +5,7 @@ import { ProductsPage } from '../pages/ProductsPage'
 import { ProductDetailPage } from '../pages/ProductDetailPage'
 import { NotFoundPage } from '../pages/NotFoundPage'
 import { RouteErrorPage } from '../pages/RouteErrorPage'
+import { PageLoading } from '../components/layout/PageLoading'
 import { getBestSellers, getProductBySlug } from '../lib/api'
 import { getAllProducts } from '../lib/products'
 import { bestSellersDummy } from '../dummydata/bestSellers'
@@ -21,6 +22,8 @@ export const router = createBrowserRouter([
   {
     path: '/',
     element: <SiteLayout />,
+    // İlk yüklemede loader'lar beklenirken boş ekran yerine yükleniyor göster
+    HydrateFallback: PageLoading,
     // NotFoundPage değil: loader/render hatalarını maskelemesin
     errorElement: <RouteErrorPage />,
     children: [

@@ -1,73 +1,48 @@
-# React + TypeScript + Vite
+# OJS Nutrition
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+OJS Nutrition e-ticaret sitesinin React tabanlı frontend uygulaması. Ana sayfadaki "Çok Satanlar" bölümü, tüm ürünler listesi ve aroma/boyut varyantı seçilebilen ürün detay sayfası, [OnlyJS Academy API](https://fe1111.projects.academy.onlyjs.com/api/v1)'ından beslenir.
 
-Currently, two official plugins are available:
+## Özellikler
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- **Çok Satanlar** — `blaze-slider` ile responsive slider (`useBlazeSlider` hook'u)
+- **Tüm Ürünler** (`/urunler`) — `limit`/`offset` ile sayfalanan ürün listesi
+- **Ürün Detay** (`/urunler/:slug`) — aroma ve boyut varyantı seçimi, indirimli fiyatta conditional rendering
+- React Router `loader`'ları ile veriyi sayfa render olmadan önce çekme; istek başarısız olursa dummy data ile fallback
+- Tailwind CSS ile masaüstü / tablet / mobil uyumlu tasarım
+- Prop ile beslenen yeniden kullanılabilir component'ler (`ProductCard`, `StarRating`, layout)
 
-## React Compiler
+## Teknolojiler
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React 19 + TypeScript
+- Vite (rolldown-vite)
+- React Router 7 (data router + loaders)
+- Tailwind CSS
+- blaze-slider
+- pnpm
 
-## Expanding the ESLint configuration
+## Kurulum
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+pnpm install
+pnpm dev      # geliştirme sunucusu
+pnpm build    # tip kontrolü + production build
+pnpm preview  # build çıktısını önizle
+pnpm lint     # ESLint
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+API adresini değiştirmek için `VITE_API_BASE_URL` ortam değişkenini kullanabilirsiniz; tanımlı değilse varsayılan akademi API'sı kullanılır.
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Proje Yapısı
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+├── assets/         # görseller (logo, banner, ürün/sertifika resimleri)
+├── components/     # ProductCard, StarRating, layout, sections
+├── dummydata/      # loader fetch başarısız olursa fallback veri
+├── hooks/          # useBlazeSlider
+├── lib/            # API client (api.ts) ve ürün veri katmanı (products.ts)
+├── pages/          # Home, Products, ProductDetail, NotFound, RouteError
+├── routes/         # React Router yapılandırması ve loader'lar
+├── types/          # ürün tipleri
+└── utils/          # fiyat/sayı formatlama yardımcıları
 ```

@@ -61,7 +61,7 @@ export function Navbar() {
             </button>
 
             {openGroupLabel ? (
-              <div className="absolute left-0 top-full mt-3 w-[340px] rounded-2xl border border-white/10 bg-[#0b0f1f] p-3 shadow-lg">
+              <div className="absolute right-0 top-full mt-3 w-[min(340px,calc(100vw-2rem))] rounded-2xl border border-white/10 bg-[#0b0f1f] p-3 shadow-lg">
                 <div className="space-y-2">
                   {groups.map((group) => (
                     <div key={group.label}>
